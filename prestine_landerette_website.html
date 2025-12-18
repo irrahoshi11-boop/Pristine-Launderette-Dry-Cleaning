@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pristine Laundrette & Dry Cleaning | Kensington</title>
+  <meta name="description" content="Pristine Laundrette & Dry Cleaning. Dry cleaning, carpet cleaning, curtain cleaning and repairs, tailoring and alterations, and shirt wash in Kensington." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b2f;
+      --text:#eaf0ff;
+      --muted:#b7c3e6;
+      --line:rgba(234,240,255,0.12);
+      --accent:#ef4444;
+      --accent2:#fca5a5;
+      --shadow:0 18px 40px rgba(0,0,0,0.35);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 700px at 15% 5%, rgba(239,68,68,0.18), transparent 60%),
+                  radial-gradient(900px 600px at 85% 10%, rgba(252,165,165,0.14), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{color:inherit; text-decoration:none}
+
+    .container{max-width:1100px; margin:0 auto; padding:0 18px}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background: rgba(11,18,32,0.7);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(239,68,68,1), rgba(252,165,165,1));
+      box-shadow: 0 10px 24px rgba(239,68,68,0.18);
+    }
+
+    .navlinks{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      align-items:center;
+    }
+
+    .navlinks a{
+      font-size:14px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+    }
+
+    .navlinks a:hover{border-color:var(--line); color:var(--text)}
+
+    .cta{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(17,27,47,0.75);
+      color:var(--text);
+      font-weight:600;
+      font-size:14px;
+      box-shadow: none;
+      cursor:pointer;
+    }
+
+    .btn:hover{border-color:rgba(234,240,255,0.22)}
+
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(239,68,68,1), rgba(252,165,165,1));
+      color:#0b1220;
+    }
+
+    .btn.primary:hover{filter:brightness(1.02)}
+
+    .hero{
+      padding:56px 0 22px;
+    }
+
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .heroCard{
+      background: rgba(17,27,47,0.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .heroCard:before{
+      content:"";
+      position:absolute;
+      inset:-120px -120px auto auto;
+      width:260px;
+      height:260px;
+      background: radial-gradient(circle at 30% 30%, rgba(239,68,68,0.35), transparent 60%);
+      transform: rotate(15deg);
+      pointer-events:none;
+    }
+
+    h1{margin:0 0 10px; font-size:40px; line-height:1.1}
+    .sub{margin:0 0 16px; color:var(--muted); font-size:16px}
+
+    .heroBadges{display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 4px}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(11,18,32,0.55);
+      color:var(--muted);
+      font-size:13px;
+      white-space:nowrap;
+    }
+
+    .icon{
+      width:10px;
+      height:10px;
+      border-radius:3px;
+      background: rgba(239,68,68,1);
+    }
+
+    .heroActions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+
+    .sideCard{
+      background: rgba(17,27,47,0.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sideTitle{margin:0 0 10px; font-size:16px}
+
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .kvRow{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(11,18,32,0.55);
+    }
+
+    .k{
+      color:var(--muted);
+      font-size:13px;
+      margin:0;
+    }
+
+    .v{
+      font-weight:650;
+      font-size:14px;
+      margin:0;
+      text-align:right;
+    }
+
+    section{padding:22px 0}
+
+    .sectionTitle{
+      margin:0 0 12px;
+      font-size:22px;
+    }
+
+    .sectionSub{margin:0 0 18px; color:var(--muted); font-size:15px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+
+    .card{
+      background: rgba(17,27,47,0.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: var(--shadow);
+      min-height:160px;
+    }
+
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(11,18,32,0.55);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+
+    .list{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .form{
+      display:grid;
+      gap:10px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(11,18,32,0.6);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+
+    textarea{min-height:110px; resize:vertical}
+
+    .note{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    footer{
+      border-top:1px solid var(--line);
+      padding:18px 0 28px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .footerGrid{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .tinyLinks{display:flex; gap:10px; flex-wrap:wrap}
+    .tinyLinks a{color:var(--muted); padding:8px 10px; border-radius:12px; border:1px solid transparent}
+    .tinyLinks a:hover{border-color:var(--line); color:var(--text)}
+
+    @media (max-width: 900px){
+      .heroGrid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .twoCol{grid-template-columns:1fr}
+      h1{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Pristine Laundrette & Dry Cleaning home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div>Pristine Laundrette & Dry Cleaning</div>
+            <div style="font-size:12px; color:var(--muted); font-weight:600; margin-top:2px">Kensington</div>
+          </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Main navigation">
+          <a href="#services">Services</a>
+          <a href="#how">How it works</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="cta">
+          <a class="btn" href="tel:+447853320871" aria-label="Call Pristine Laundrette & Dry Cleaning">Call</a>
+          <a class="btn" href="https://wa.me/447853320871" aria-label="WhatsApp Pristine Laundrette & Dry Cleaning" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn primary" href="#contact">Get a quote</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero" aria-label="Hero">
+        <div class="heroGrid">
+          <div class="heroCard">
+            <h1>Dry cleaning in Kensington.</h1>
+            <p class="sub">Fast turnaround. Careful handling. Clear pricing. Walk-in or drop off.</p>
+
+            <div class="heroBadges" aria-label="Highlights">
+              <div class="badge"><span class="icon" aria-hidden="true"></span>Same week service</div>
+              <div class="badge"><span class="icon" aria-hidden="true" style="background:rgba(239,68,68,1)"></span>Tailoring on site</div>
+              <div class="badge"><span class="icon" aria-hidden="true" style="background:rgba(234,240,255,0.6)"></span>Care labels followed</div>
+            </div>
+
+            <div class="heroActions">
+              <a class="btn primary" href="#services">View services</a>
+              <a class="btn" href="#contact">Ask about prices</a>
+            </div>
+
+            <p class="note">Call or WhatsApp for prices and quick quotes.</p>
+          </div>
+
+          <aside class="sideCard" aria-label="Quick info">
+            <p class="sideTitle">Quick info</p>
+            <div class="kv">
+              <div class="kvRow">
+                <p class="k">Location</p>
+                <p class="v">Kensington, London</p>
+              </div>
+              <div class="kvRow">
+                <p class="k">Drop off</p>
+                <p class="v">In-store</p>
+              </div>
+              <div class="kvRow">
+                <p class="k">Typical turnaround</p>
+                <p class="v">2 to 5 days</p>
+              </div>
+              <div class="kvRow">
+                <p class="k">Special items</p>
+                <p class="v">Curtains, carpets, suits</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="services" aria-label="Services">
+        <h2 class="sectionTitle">Services</h2>
+        <p class="sectionSub">Pick one service or mix them in the same order.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Dry cleaning</h3>
+            <p>Suits, coats, dresses, formal wear, delicate fabrics. Pressed and ready to wear.</p>
+            <div class="pill">Ask about same week turnaround</div>
+          </div>
+
+          <div class="card">
+            <h3>Shirt wash</h3>
+            <p>Wash, dry, press. Great for weekly rotation and work shirts.</p>
+            <div class="pill">Bundle pricing available</div>
+          </div>
+
+          <div class="card">
+            <h3>Tailor and alterations</h3>
+            <p>Hems, waist adjustments, sleeve shortening, zip replacement, repairs.</p>
+            <div class="pill">Bring the shoes you wear</div>
+          </div>
+
+          <div class="card">
+            <h3>Carpet cleaning</h3>
+            <p>Rugs and carpets cleaned with care. Stain assessment before treatment.</p>
+            <div class="pill">Pickup and return on request</div>
+          </div>
+
+          <div class="card">
+            <h3>Curtain cleaning</h3>
+            <p>Steam safe handling. Lining checked. Rehung ready when you need it.</p>
+            <div class="pill">Measurements checked in store</div>
+          </div>
+
+          <div class="card">
+            <h3>Curtain repairs</h3>
+            <p>Hooks, hems, tears, lining repairs. Simple fixes done quickly.</p>
+            <div class="pill">Show a photo for a quote</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" aria-label="How it works">
+        <h2 class="sectionTitle">How it works</h2>
+        <p class="sectionSub">Three steps. No fuss.</p>
+
+        <div class="twoCol">
+          <div class="card">
+            <h3>1. Drop off</h3>
+            <p>Bring items in store. We check care labels and stains, then confirm the plan.</p>
+            <div class="pill">You approve the quote</div>
+          </div>
+
+          <div class="card">
+            <h3>2. Clean and finish</h3>
+            <p>We clean, press, and inspect. Repairs and alterations follow your instructions.</p>
+            <div class="pill">Quality check before pickup</div>
+          </div>
+
+          <div class="card">
+            <h3>3. Pick up</h3>
+            <p>Pick up in store. Ask about repeat orders for shirts and weekly loads.</p>
+            <div class="pill">Receipts stored on request</div>
+          </div>
+
+          <div class="card">
+            <h3>What to bring</h3>
+            <ul class="list">
+              <li>Any care label details</li>
+              <li>Notes on stains and timing</li>
+              <li>For alterations, wear the right shoes</li>
+              <li>For curtains, bring a photo or measurements</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" aria-label="Contact">
+        <h2 class="sectionTitle">Contact</h2>
+        <p class="sectionSub">Send a message for a quote. Include item type, quantity, and deadline.</p>
+
+        <div class="twoCol">
+          <div class="card">
+            <h3>Message us</h3>
+            <form class="form" id="quoteForm">
+              <input name="name" placeholder="Your name" autocomplete="name" required />
+              <input name="phone" placeholder="Your phone" autocomplete="tel" required />
+                            <textarea name="message" placeholder="What do you need cleaned or repaired?" required></textarea>
+              <button class="btn primary" type="submit">Send on WhatsApp</button>
+              <p class="note" id="formNote">This form opens WhatsApp with your message ready to send.</p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Visit</h3>
+            <p style="margin:0 0 10px; color:var(--muted); font-size:14px">Pristine Laundrette & Dry Cleaning</p>
+            <div class="kv">
+              <div class="kvRow">
+                <p class="k">Address</p>
+                <p class="v">2 Swanscombe Road, London W11 4SX</p>
+              </div>
+              <div class="kvRow">
+                <p class="k">Phone</p>
+                <p class="v"><a href="tel:+447853320871">07853 320871</a></p>
+              </div>
+                            <div class="kvRow">
+                <p class="k">Opening hours</p>
+                <p class="v">Every day, 9:00 to 19:00</p>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:rgba(11,18,32,0.55)">
+              <div style="padding:12px; color:var(--muted); font-size:13px">Map</div>
+              <div style="height:320px">
+                <iframe
+                  title="Pristine Laundrette & Dry Cleaning map"
+                  src="https://www.google.com/maps?q=2%20Swanscombe%20Road%2C%20London%20W11%204SX&output=embed"
+                  width="100%"
+                  height="320"
+                  style="border:0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footerGrid">
+        <div>© <span id="year"></span> Pristine Laundrette & Dry Cleaning. Kensington.</div>
+        <div class="tinyLinks">
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = String(new Date().getFullYear());
+
+    const form = document.getElementById('quoteForm');
+    const note = document.getElementById('formNote');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      const bodyLines = [
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        '',
+        'Request:',
+        message,
+        '',
+        'Preferred pickup date:',
+        ''
+      ];
+
+      const text = encodeURIComponent(bodyLines.join('\n'));
+      const wa = `https://wa.me/447853320871?text=${text}`;
+      window.open(wa, '_blank');
+      note.textContent = 'WhatsApp opened. Send your message when ready.';
+    });
+  </script>
+</body>
+</html>
